@@ -48,8 +48,3 @@ Filters: `{"cuisines": ["chinese"], "price_levels": [1, 2], "location": {"kind":
 - **Voting**: 1st pick = 5 points ... 5th = 1. Ties break on first-place votes, then rating. Voting ends when every participant has voted or the host closes it, and in both cases only once at least 2 people have voted (`MIN_VOTES`).
 - **State**: rooms live only in Redis and expire after 24h. Joins and ballots run as Lua scripts, so the room-size cap and "everyone voted" check stay correct across multiple app instances.
 - **Realtime**: each instance subscribes to `room:*:events` in Redis and pushes updates to its own WebSocket clients.
-
-## Before going public
-
-- Restrict the Google API key to the Places API and set a budget alert + daily quota in Google Cloud.
-- Review Google's Places caching terms; `PLACES_CACHE_TTL_SECONDS` controls the query cache.
